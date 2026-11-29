@@ -4,6 +4,9 @@ title: Кривые, поверхности и интегралы первого
 
 # 3.1 Длина дуги кривой
 
+> [!caution] Начало раздела не оцифровано
+> В доступной части конспекта раздел начинается с Теоремы 3. Формулы (3.1)--(3.9) находятся в отсутствующем фрагменте источника; поэтому ниже нумерация начинается с (3.10). Расчёт периметра ломаной и оценки в доказательстве приведены без самостоятельной нумерации, чтобы не восстанавливать отсутствующие номера по догадке.
+
 Рассмотрим кривую, заданную параметрически:
 
 $$
@@ -22,10 +25,10 @@ $$
 > > [!proof]- Доказательство
 > > Длина кривой является аддитивной функцией, поэтому $l(t)$ -- возрастающая функция.
 > >
-> > Рассмотрим участок кривой, соответствующий изменению параметра от $t_0$ до $t_0 + \Delta t$. Длина $\Delta l$ этого участка является супремумом периметров вписанных ломаных. По формуле (3.7) периметр такой ломаной имеет вид
+> > Рассмотрим участок кривой, соответствующий изменению параметра от $t_0$ до $t_0 + \Delta t$. Длина $\Delta l$ этого участка является супремумом периметров вписанных ломаных. Для разбиения $t_0<t_1<\dots<t_n=t_0+\Delta t$ обозначим через $\tau_i$ и $\widetilde{\tau}_i$ точки отрезка $[t_i,t_{i+1}]$, заданные теоремой Лагранжа для функций $\varphi$ и $\psi$ соответственно. Тогда
 > >
 > > $$
-> > P = \sum_{i=0}^{n-1} \sqrt{[\varphi'(\tau_i)]^2 + [\psi'(\tau_i)]^2}\,(t_{i+1} - t_i).
+> > P = \sum_{i=0}^{n-1} \sqrt{[\varphi'(\tau_i)]^2(t_{i+1}-t_i)^2 + [\psi'(\widetilde{\tau}_i)]^2(t_{i+1}-t_i)^2}.
 > > $$
 > >
 > > Положим
@@ -40,26 +43,36 @@ $$
 > > R = \max_{t \in [t_0, t_0+\Delta t]} |\psi'(t)|.
 > > $$
 > >
-> > Тогда
+> > Для каждого отрезка разбиения теорема Лагранжа и определения $q,r,Q,R$ дают
+> > $$
+> > \sqrt{q^2+r^2}\,(t_{i+1}-t_i) \leq \sqrt{[\varphi'(\tau_i)]^2(t_{i+1}-t_i)^2 + [\psi'(\widetilde{\tau}_i)]^2(t_{i+1}-t_i)^2} \leq \sqrt{Q^2+R^2}\,(t_{i+1}-t_i).
+> > $$
+> >
+> > После суммирования по $i$ получаем
+> > $$
+> > \sqrt{q^2+r^2}\,\Delta t \leq P \leq \sqrt{Q^2+R^2}\,\Delta t.
+> > $$
+> >
+> > Так как $\Delta l$ является супремумом периметров $P$, то
 > >
 > > $$
-> > \sqrt{q^2+r^2}\,\Delta t \leq \Delta l \leq \sqrt{Q^2+R^2}\,\Delta t. \tag{3.12}
+> > \sqrt{q^2+r^2}\,\Delta t \leq \Delta l \leq \sqrt{Q^2+R^2}\,\Delta t. \tag{3.11}
 > > $$
 > >
 > > При $\Delta t \to 0$ выполняется
 > >
 > > $$
-> > \sqrt{q^2+r^2} \to \sqrt{[\varphi'(t_0)]^2 + [\psi'(t_0)]^2}, \tag{3.13}
+> > \sqrt{q^2+r^2} \to \sqrt{[\varphi'(t_0)]^2 + [\psi'(t_0)]^2}, \tag{3.12}
 > > $$
 > >
 > > $$
-> > \sqrt{Q^2+R^2} \to \sqrt{[\varphi'(t_0)]^2 + [\psi'(t_0)]^2}. \tag{3.14}
+> > \sqrt{Q^2+R^2} \to \sqrt{[\varphi'(t_0)]^2 + [\psi'(t_0)]^2}. \tag{3.13}
 > > $$
 > >
 > > После деления неравенства на $\Delta t$ получаем
 > >
 > > $$
-> > \sqrt{q^2+r^2} \leq \frac{\Delta l}{\Delta t} \leq \sqrt{Q^2+R^2}.
+> > \sqrt{q^2+r^2} \leq \frac{\Delta l}{\Delta t} \leq \sqrt{Q^2+R^2}. \tag{3.14}
 > > $$
 > >
 > > Поэтому по теореме о зажатой функции
@@ -83,7 +96,7 @@ $$
 >
 > $$
 > dl = l'(t)\,dt = \sqrt{[\varphi'(t)]^2 + [\psi'(t)]^2}\,dt
-> = \sqrt{[\varphi'(t)\,dt]^2 + [\psi'(t)\,dt]^2}.
+> = \sqrt{[\varphi'(t)\,dt]^2 + [\psi'(t)\,dt]^2}. \tag{3.18}
 > $$
 >
 > Здесь $dx = \varphi'(t)\,dt$, $dy = \psi'(t)\,dt$.
@@ -133,18 +146,18 @@ $$
 
 # 3.2 Криволинейный интеграл первого рода
 
-На непрерывной спрямляемой кривой $\mathcal{L}$ задана функция $f(x,y)$. Разобьём кривую на конечное число малых дуг $A_iA_{i+1}$ и выберем на каждой дуге произвольную точку $M_i$. Обозначим длину дуги $A_iA_{i+1}$ через $\Delta s_i$. Составим интегральную сумму
+На непрерывной спрямляемой кривой $\mathcal{L}$ задана функция $f(x,y)$. Разобьём кривую на конечное число малых дуг $A_iA_{i+1}$ и выберем на каждой дуге произвольную точку $M_i$. Обозначим длину дуги $A_iA_{i+1}$ через $\Delta l_i$. Составим интегральную сумму
 
 $$
-\sum_{i=0}^{n-1} f(M_i)\,\Delta s_i. \tag{3.21}
+\sum_{i=0}^{n-1} f(M_i)\,\Delta l_i. \tag{3.21}
 $$
 
-Если при измельчении разбиения, то есть при $\max \Delta s_i \to 0$, интегральная сумма имеет конечный предел, не зависящий от способа разбиения и выбора точек $M_i$, то этот предел называется **криволинейным интегралом первого рода** от функции $f$ по кривой $\mathcal{L}$:
+Если при измельчении разбиения, то есть при $\max \Delta l_i \to 0$, интегральная сумма имеет конечный предел, не зависящий от способа разбиения и выбора точек $M_i$, то этот предел называется **криволинейным интегралом первого рода** от функции $f$ по кривой $\mathcal{L}$:
 
 $$
-\int_{\mathcal{L}} f(M)\,ds
-= \lim_{\max \Delta s_i \to 0}
-\sum_{i=0}^{n-1} f(M_i)\,\Delta s_i. \tag{3.22}
+\int_{\mathcal{L}} f(M)\,dl
+= \lim_{\max \Delta l_i \to 0}
+\sum_{i=0}^{n-1} f(M_i)\,\Delta l_i. \tag{3.22}
 $$
 
 При задании кривой можно выбрать длину дуги $l$, отсчитываемую от некоторой фиксированной точки. Тогда
@@ -153,21 +166,21 @@ $$
 x = x(l), \quad y = y(l), \quad 0 \leq l \leq L. \tag{3.23}
 $$
 
-Если $M_i$ -- точка разбиения, то $\Delta s_i = l_{i+1} - l_i = \Delta l_i$. Поэтому интегральная сумма (3.21) принимает вид
+Если $M_i$ -- точка разбиения, то $\Delta l_i = l_{i+1} - l_i$. Поэтому интегральная сумма (3.21) принимает вид
 
 $$
-\sum_{i=0}^{n-1} f(M_i)\,\Delta s_i
+\sum_{i=0}^{n-1} f(M_i)\,\Delta l_i
 = \sum_{i=0}^{n-1} f(x(\bar l_i), y(\bar l_i))\,\Delta l_i. \tag{3.24}
 $$
 
 Эта сумма является интегральной суммой для определённого интеграла. Следовательно,
 
 $$
-\int_{\mathcal{L}} f(M)\,ds
+\int_{\mathcal{L}} f(M)\,dl
 = \int_0^L f(x(l), y(l))\,dl. \tag{3.25}
 $$
 
-## Вычисление криволинейного интеграла первого рода
+# 3.3 Вычисление криволинейного интеграла первого рода
 
 Воспользуемся выражениями для дифференциала длины дуги.
 
@@ -303,15 +316,13 @@ $$
 Пусть поверхность задана уравнением $z = z(x,y)$, где функция $z(x,y)$ непрерывно дифференцируема. Обозначим
 
 $$
-p = \frac{\partial z}{\partial x}, \quad q = \frac{\partial z}{\partial y}.
+p = z'_x = \frac{\partial z}{\partial x}, \quad q = z'_y = \frac{\partial z}{\partial y}.
 $$
 
 Направляющие косинусы нормали к поверхности равны
 
 $$
-\cos\alpha = \frac{-p}{\pm\sqrt{1+p^2+q^2}}, \quad
-\cos\beta = \frac{-q}{\pm\sqrt{1+p^2+q^2}}, \quad
-\cos\gamma = \frac{1}{\pm\sqrt{1+p^2+q^2}}. \tag{4.1}
+(\cos\alpha,\cos\beta,\cos\gamma) = \pm\frac{(-p,-q,1)}{\sqrt{1+p^2+q^2}}. \tag{4.1}
 $$
 
 Выбор знака перед корнем однозначно определяет направление нормали и, следовательно, сторону поверхности. Например, при выборе знака "+" косинус $\cos\gamma$ положителен, поэтому угол между нормалью и осью $OZ$ острый.
@@ -329,15 +340,13 @@ $$
 $$
 A = \begin{vmatrix} y'_u & z'_u \\ y'_v & z'_v \end{vmatrix}, \quad
 B = \begin{vmatrix} z'_u & x'_u \\ z'_v & x'_v \end{vmatrix}, \quad
-C = \begin{vmatrix} x'_u & y'_u \\ x'_v & y'_v \end{vmatrix}. \tag{4.4}
+C = \begin{vmatrix} x'_u & y'_u \\ x'_v & y'_v \end{vmatrix}. \tag{4.3}
 $$
 
 Тогда направляющие косинусы нормали имеют вид
 
 $$
-\cos\alpha = \frac{A}{\pm\sqrt{A^2+B^2+C^2}}, \quad
-\cos\beta = \frac{B}{\pm\sqrt{A^2+B^2+C^2}}, \quad
-\cos\gamma = \frac{C}{\pm\sqrt{A^2+B^2+C^2}}. \tag{4.3}
+(\cos\alpha,\cos\beta,\cos\gamma) = \pm\frac{(A,B,C)}{\sqrt{A^2+B^2+C^2}}. \tag{4.4}
 $$
 
 ## Ориентация поверхности
@@ -480,10 +489,37 @@ $$
 $$
 A = \begin{vmatrix} y'_u & z'_u \\ y'_v & z'_v \end{vmatrix}, \quad
 B = \begin{vmatrix} z'_u & x'_u \\ z'_v & x'_v \end{vmatrix}, \quad
-C = \begin{vmatrix} x'_u & y'_u \\ x'_v & y'_v \end{vmatrix},
+C = \begin{vmatrix} x'_u & y'_u \\ x'_v & y'_v \end{vmatrix}.
 $$
 
-получаем
+Из (4.12) получаем
+
+$$
+\begin{aligned}
+\frac{\partial \xi}{\partial u} &= x'_u\cos\alpha_1 + y'_u\cos\beta_1 + z'_u\cos\gamma_1, \\
+\frac{\partial \eta}{\partial u} &= x'_u\cos\alpha_2 + y'_u\cos\beta_2 + z'_u\cos\gamma_2.
+\end{aligned} \tag{4.14}
+$$
+
+Аналогично,
+
+$$
+\begin{aligned}
+\frac{\partial \xi}{\partial v} &= x'_v\cos\alpha_1 + y'_v\cos\beta_1 + z'_v\cos\gamma_1, \\
+\frac{\partial \eta}{\partial v} &= x'_v\cos\alpha_2 + y'_v\cos\beta_2 + z'_v\cos\gamma_2.
+\end{aligned} \tag{4.15}
+$$
+
+Поэтому
+
+$$
+\frac{D(\xi,\eta)}{D(u,v)} = \begin{vmatrix}
+\frac{\partial \xi}{\partial u} & \frac{\partial \eta}{\partial u} \\
+\frac{\partial \xi}{\partial v} & \frac{\partial \eta}{\partial v}
+\end{vmatrix}. \tag{4.16}
+$$
+
+Раскрывая этот определитель и используя ортонормированность координатных осей, получаем
 
 $$
 \frac{D(\xi,\eta)}{D(u,v)} = A\cos\alpha_3 + B\cos\beta_3 + C\cos\gamma_3. \tag{4.17}
@@ -492,9 +528,7 @@ $$
 В точке касания направляющие косинусы нормали имеют вид
 
 $$
-\cos\alpha_3 = \frac{\widetilde A}{\pm\sqrt{\widetilde A^2+\widetilde B^2+\widetilde C^2}}, \quad
-\cos\beta_3 = \frac{\widetilde B}{\pm\sqrt{\widetilde A^2+\widetilde B^2+\widetilde C^2}}, \quad
-\cos\gamma_3 = \frac{\widetilde C}{\pm\sqrt{\widetilde A^2+\widetilde B^2+\widetilde C^2}}. \tag{4.18}
+(\cos\alpha_3,\cos\beta_3,\cos\gamma_3) = \pm\frac{(\widetilde A,\widetilde B,\widetilde C)}{\sqrt{\widetilde A^2+\widetilde B^2+\widetilde C^2}}. \tag{4.18}
 $$
 
 Поэтому
@@ -505,7 +539,21 @@ $$
 {\sqrt{\widetilde A^2+\widetilde B^2+\widetilde C^2}}. \tag{4.19}
 $$
 
-При измельчении разбиения правая часть стремится к $\sqrt{A^2+B^2+C^2}$. Суммирование площадей проекций и предельный переход дают
+При измельчении разбиения
+
+$$
+\widetilde A \to A, \quad \widetilde B \to B, \quad \widetilde C \to C. \tag{4.20}
+$$
+
+Следовательно,
+
+$$
+\frac{|A\widetilde A+B\widetilde B+C\widetilde C|}
+{\sqrt{\widetilde A^2+\widetilde B^2+\widetilde C^2}}
+\to \sqrt{A^2+B^2+C^2}. \tag{4.21}
+$$
+
+Суммирование площадей проекций и предельный переход дают
 
 $$
 S = \iint_D \sqrt{A^2+B^2+C^2}\,du\,dv. \tag{4.22}
@@ -514,21 +562,29 @@ $$
 Введём гауссовы коэффициенты поверхности:
 
 $$
-E = (x'_u)^2+(y'_u)^2+(z'_u)^2,
+\begin{aligned}
+E &= (x'_u)^2+(y'_u)^2+(z'_u)^2, \\
+G &= (x'_v)^2+(y'_v)^2+(z'_v)^2, \\
+F &= x'_u x'_v+y'_u y'_v+z'_u z'_v.
+\end{aligned} \tag{4.23}
 $$
 
-$$
-G = (x'_v)^2+(y'_v)^2+(z'_v)^2,
-$$
+Раскрывая выражение $EG-F^2$, получаем
 
 $$
-F = x'_u x'_v+y'_u y'_v+z'_u z'_v. \tag{4.24}
+EG-F^2 = \left((x'_u)^2+(y'_u)^2+(z'_u)^2\right)\left((x'_v)^2+(y'_v)^2+(z'_v)^2\right) - \left(x'_u x'_v+y'_u y'_v+z'_u z'_v\right)^2. \tag{4.24}
 $$
 
-Раскрытием квадратов проверяется тождество
+После раскрытия скобок:
 
 $$
-A^2+B^2+C^2 = EG-F^2. \tag{4.23}
+EG-F^2 = (y'_u z'_v-z'_u y'_v)^2 + (z'_u x'_v-x'_u z'_v)^2 + (x'_u y'_v-y'_u x'_v)^2. \tag{4.25}
+$$
+
+По определениям $A$, $B$, $C$ отсюда следует тождество
+
+$$
+A^2+B^2+C^2 = EG-F^2. \tag{4.26}
 $$
 
 Таким образом, формулу площади можно записать в виде
@@ -556,7 +612,7 @@ $$
 Положим
 
 $$
- p=\frac{\partial z}{\partial x}, \quad q=\frac{\partial z}{\partial y}.
+ p=z'_x=\frac{\partial z}{\partial x}, \quad q=z'_y=\frac{\partial z}{\partial y}.
 $$
 
 Тогда
@@ -626,7 +682,7 @@ $$
 F=x'_u x'_v+y'_u y'_v+z'_u z'_v. \tag{4.33}
 $$
 
-Если поверхность задана явно уравнением $z=z(x,y)$, то $p=z_x$, $q=z_y$ и
+Если поверхность задана явно уравнением $z=z(x,y)$, то $p=z'_x$, $q=z'_y$ и
 
 $$
 \iint_G f(x,y,z)\,d\sigma

@@ -191,11 +191,11 @@ $$
 > > dF = df = \frac{\partial f}{\partial x} \Delta x + \frac{\partial f}{\partial y} \Delta y
 > > $$
 > > $$
-> > d^2 F = d^2 f = \left( \frac{\partial f}{\partial x} \Delta x + \frac{\partial f}{\partial y} \Delta y \right)^2
+> > d^2 F = d^2 f = \left( \Delta x \frac{\partial}{\partial x} + \Delta y \frac{\partial}{\partial y} \right)^2 f
 > > $$
 > > и так далее. Для $(n + 1)$-го дифференциала получим следующую формулу:
 > > $$
-> > d^{n + 1} F = d^{n + 1} f = \left( \frac{\partial f}{\partial x} \Delta x + \frac{\partial f}{\partial y} \Delta y \right)^{n + 1}
+> > d^{n + 1} F = d^{n + 1} f = \left( \Delta x \frac{\partial}{\partial x} + \Delta y \frac{\partial}{\partial y} \right)^{n + 1} f
 > > $$
 > > что и доказывает формулу. Заметим, что здесь дифференциалы $dx$ и $dy$ совпадают с ранее взятыми приращениями $\Delta x$ и $\Delta y$:
 > > $$
