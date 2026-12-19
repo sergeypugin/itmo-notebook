@@ -49,4 +49,6 @@ npx tsx --test quartz/plugins/transformers/imageWidth.test.ts
 
 ## CI
 
-Workflow `.github/workflows/ci.yml` запускает `python scripts/main.py` перед сборкой и `python scripts/main.py --check` для PR, а также выполняет тесты и проверку EditorConfig.
+Workflow `.github/workflows/quality.yml` запускает `python scripts/main.py --check`, тесты скриптов, `rumdl`, Lychee и `editorconfig-checker`. Workflow `.github/workflows/deploy.yml` только собирает и публикует сайт.
+
+`rumdl` не заменяет этот пакет скриптов: он проверяет общий стиль Markdown, а здесь находятся проектные преобразования wiki-ссылок, вложений и математических выражений.

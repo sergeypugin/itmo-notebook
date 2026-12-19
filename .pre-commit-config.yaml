@@ -1,0 +1,42 @@
+# https://pre-commit.com/
+
+default_install_hook_types:
+  - pre-commit
+  - pre-push
+
+repos:
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.4.2
+    hooks:
+      - id: rumdl
+        stages: [pre-commit]
+
+  - repo: local
+    hooks:
+      - id: normalize-notes
+        name: check note normalization
+        entry: python scripts/main.py --check
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: editorconfig-checker
+        name: editorconfig-checker
+        entry: go run github.com/editorconfig-checker/editorconfig-checker/v4/cmd/editorconfig-checker@v4.0.2 --format github-actions
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+      - id: script-tests
+        name: script tests
+        entry: python -m unittest discover -s scripts/tests -t .
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
+
+      - id: lychee
+        name: lychee
+        entry: lychee --verbose --no-progress .
+        language: system
+        pass_filenames: false
+        stages: [pre-push]
