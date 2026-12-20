@@ -6,9 +6,13 @@ cache = false
 disable = [
     "MD007", # проверяет положение маркеров вложенных ненумерованных списков, а не корректность дерева
     "MD013", # ограничивает строки 80 символами; переносом занимается редактор
+    "MD028", # в Obsidian custom callouts пустая строка разделяет соседние блоки
     "MD031", # требует пустые строки до и после fenced code blocks
     "MD032"  #  требует пустые строки до и после списков
 ]
+
+[MD073]
+enabled = true
 
 [MD076]
 # MD076 проверяет пустые строки между настоящими пунктами одного списка:
@@ -28,25 +32,12 @@ allow-loose-continuation = true
 table-allowed-elements = ["br"]
 
 [per-file-ignores]
-# Угловые скобки в этих ссылках обязательны из-за пробелов в имени файла.
-"itmo-notebook/OPD/questions/question-4.md" = ["MD033"]
-"itmo-notebook/OPD/questions/question-35.md" = ["MD033"]
-"itmo-notebook/OPD/questions/question-36.md" = ["MD033"]
-"itmo-notebook/OPD/questions/question-38.md" = ["MD033"]
-"itmo-notebook/OPD/questions/question-39.md" = ["MD033"]
 
 # В математических билетах эти названия повторяют структуру нескольких теорем.
 "itmo-notebook/matan/sem2/question-10.md" = ["MD024"]
 "itmo-notebook/matan/sem2/question-11.md" = ["MD024"]
 "itmo-notebook/matan/sem2/question-12.md" = ["MD024"]
 "itmo-notebook/matan/sem2/question-30.md" = ["MD024"]
-
-# Пустые строки разделяют соседние Obsidian callout-блоки.
-"itmo-notebook/matan/sem3/01-continuity.md" = ["MD028"]
-"itmo-notebook/matan/sem3/04-extrema.md" = ["MD028"]
-"itmo-notebook/matan/sem3/06-double-integrals.md" = ["MD028"]
-"itmo-notebook/matan/sem3/07-triple-integrals.md" = ["MD028"]
-"itmo-notebook/matan/sem3/08-curves-surfaces-first-kind.md" = ["MD028"]
 
 # Это служебные Markdown-файлы, а не страницы с контентом.
 "AGENTS.md" = ["MD041"]
