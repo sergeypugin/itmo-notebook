@@ -33,12 +33,6 @@ table-allowed-elements = ["br"]
 
 [per-file-ignores]
 
-# В математических билетах эти названия повторяют структуру нескольких теорем.
-"itmo-notebook/matan/sem2/question-10.md" = ["MD024"]
-"itmo-notebook/matan/sem2/question-11.md" = ["MD024"]
-"itmo-notebook/matan/sem2/question-12.md" = ["MD024"]
-"itmo-notebook/matan/sem2/question-30.md" = ["MD024"]
-
 # Это служебные Markdown-файлы, а не страницы с контентом.
 "AGENTS.md" = ["MD041"]
 "LICENSE.md" = ["MD041"]
