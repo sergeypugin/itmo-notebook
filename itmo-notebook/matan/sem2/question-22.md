@@ -5,6 +5,7 @@ links:
   - "[Старков.pdf](https://drive.google.com/file/d/15dyVcOLYvRGXzo-sKg3NRY5eRYYYYO-e/view?usp=drivesdk)"
   - "[Зорич 2 часть.pdf](https://drive.google.com/file/d/1940bipaz-BE3m5uGkuGskZCHAKCG-f91/view?usp=drivesdk)"
 ---
+
 ## Специальные функции, задаваемые несобственными интегралами
 
 ### 1. Гамма-функция
@@ -15,6 +16,7 @@ links:
 $$
 \Gamma(\alpha) := \int_0^{+\infty} x^{\alpha - 1} e^{-x} dx
 $$
+
 #### Область определения
 
 Интеграл имеет две потенциальные особенности:
@@ -33,7 +35,7 @@ $$
 
 #### Доказательство
 
-Интегрируем по частям, полагая $u = x^\alpha$,  $dv = e^{-x}dx$, то есть $du = \alpha x^{\alpha - 1}dx$,  $v = -e^{-x}$:
+Интегрируем по частям, полагая $u = x^\alpha$, $dv = e^{-x}dx$, то есть $du = \alpha x^{\alpha - 1}dx$, $v = -e^{-x}$:
 $$
 \Gamma(\alpha + 1) = \int_0^{+\infty} x^\alpha e^{-x} dx = \left[-x^\alpha e^{-x}\right]_0^{+\infty} + \alpha \int_0^{+\infty} x^{\alpha-1} e^{-x} dx
 $$
@@ -86,7 +88,6 @@ $$
 
 Для $\operatorname{Ci}$: интеграл $\int_x^{+\infty} \frac{\cos t}{t},dt$ сходится условно по признаку Дирихле и $\operatorname{Ci}(x) \to 0$ при $x \to +\infty$.
 
-
 ---
 
 ### 4. Эллиптические интегралы
@@ -110,7 +111,6 @@ $$
 \Pi(n, \varphi, k) = \int_0^{\varphi} \frac{d\theta}{(1 - n\sin^2\theta)\sqrt{1 - k^2\sin^2\theta}}
 $$
 
-
 Здесь $k \in (0,1)$ это эксцентриситет, $n$ — параметр. При $\varphi = \pi/2$ говорят о **полных** эллиптических интегралах $K(k) = F(\pi/2,k)$ и $E(k) = E(\pi/2,k)$.
 
 #### Физический смысл
@@ -122,7 +122,6 @@ $$
 
 Длина дуги эллипса $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ с эксцентриситетом $e = \sqrt{1 - b^2/a^2}$ равна $4aE(e)$.
 
-
 ---
 
 ### 5. Интегралы Френеля
@@ -132,6 +131,7 @@ $$
 $$
 C(x) = \int_0^x \cos\left(\frac{\pi t^2}{2}\right) dt, \qquad S(x) = \int_0^x \sin\left(\frac{\pi t^2}{2}\right) dt
 $$
+
 #### Свойства
 
 - Нечётность: $C(-x) = -C(x)$, $S(-x) = -S(x)$.

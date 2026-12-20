@@ -4,6 +4,7 @@ author: Oleg
 links:
   - "[Старков.pdf](https://drive.google.com/file/d/15dyVcOLYvRGXzo-sKg3NRY5eRYYYYO-e/view?usp=drivesdk)"
 ---
+
 ## Интеграл Дирихле
 
 **Интеграл Дирихле:**
@@ -57,6 +58,7 @@ $$
 \int_0^{+\infty}\frac{\sin x}{x}\,dx = \frac{\pi}{2}.
 $$
 > Доказательство очень трудоёмкое, поэтому в этом вопросе мы пренебрегли им
+
 #### Доказательство
 
 Введём вспомогательную функцию ($s > 0$):

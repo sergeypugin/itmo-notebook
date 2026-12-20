@@ -4,6 +4,7 @@ author: "Oleg"
 links:
   - "[Старков.pdf](https://drive.google.com/file/d/15dyVcOLYvRGXzo-sKg3NRY5eRYYYYO-e/view?usp=drivesdk)"
 ---
+
 ## Функциональный ряд: общее понятие
 
 >Повторим всё то, к чему мы пришли в вопросах [36 (определения)](question-36) и [37 (свойства)](question-37).
@@ -18,13 +19,12 @@ $$
 
 Различают три вида сходимости:
 
-  - "**Поточечная.** Ряд сходится в точке $x_0$, если числовой ряд $\sum f_n(x_0)$ сходится."
-  - "**Равномерная.** Частичные суммы $S_N(x) \rightrightarrows S(x)$ на $X$, то есть $N$ не зависит от $x$:
+- **Поточечная.** Ряд сходится в точке $x_0$, если числовой ряд $\sum f_n(x_0)$ сходится.
+- **Равномерная.** Частичные суммы $S_N(x) \rightrightarrows S(x)$ на $X$, то есть $N$ не зависит от $x$:
   $$
   \forall \varepsilon > 0\ \exists N\ \forall n \geq N\ \forall x \in X : |S_n(x) - S(x)| < \varepsilon.
   $$
-  "
-  - "**Абсолютная.** Ряд $\sum |f_n(x)|$ сходится."
+- **Абсолютная.** Ряд $\sum |f_n(x)|$ сходится.
 
 > Равномерная сходимость сохраняет непрерывность членов, допускает почленное интегрирование и дифференцирование из свойств функциональных рядов.
 ---
@@ -55,7 +55,6 @@ $\displaystyle e^x = \sum_{n=0}^{\infty} \frac{x^n}{n!}$, $\quad R = +\infty$
 $\displaystyle \sin x = \sum_{n=0}^{\infty} \frac{(-1)^n x^{2n+1}}{(2n+1)!}$, $\quad R = +\infty$
 $\displaystyle \cos x = \sum_{n=0}^{\infty} \frac{(-1)^n x^{2n}}{(2n)!}$, $\quad R = +\infty$
 $\displaystyle \frac{1}{1-x} = \sum_{n=0}^{\infty} x^n$, $\quad R = 1$
-
 
 ---
 

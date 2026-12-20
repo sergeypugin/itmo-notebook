@@ -4,6 +4,7 @@ author: "Oleg"
 links:
   - "[Никольский 1 том.pdf](https://drive.google.com/file/d/1GsOuXkK0v_N22dWdAFFCVkGQasAc1g8u/view?usp=drivesdk) §8.11, §8.12, с. 344–348"
 ---
+
 ## Интеграл от рациональной функции cos x и sin x
 
 Рассматривается интеграл

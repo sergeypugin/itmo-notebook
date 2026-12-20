@@ -4,6 +4,7 @@ author: Oleg
 links:
   - "[Старков.pdf](https://drive.google.com/file/d/15dyVcOLYvRGXzo-sKg3NRY5eRYYYYO-e/view?usp=drivesdk)"
 ---
+
 ## Теорема Абеля об области сходимости степенного ряда
 
 **Степенной ряд** с центром $a$ и коэффициентами $c_n$:
@@ -41,6 +42,7 @@ $$
 $$
 R = \frac{1}{\displaystyle\limsup_{n\to\infty}\sqrt[n]{|c_n|}}.
 $$
+
 #### Доказательство
 
 Применяем радикальный признак Коши к $\sum|c_n x^n|$:

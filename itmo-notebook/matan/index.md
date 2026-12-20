@@ -1,14 +1,15 @@
 ---
 title: МатАн
 ---
-# Введение
+
+## Введение
 
 Здесь вы сможете подготовиться к экзамену по МатАну.
 - [1-ый семестр](sem1/index)
 - [2-ой семестр](sem2/index)
 - [3-ий семестр](sem3/index).
 
-# Участники проекта
+## Участники проекта
 
 | Участник | GitHub account                                    |
 | -------- | ------------------------------------------------- |
@@ -21,11 +22,11 @@ title: МатАн
 | Oleg     | -                                                 |
 | Nikita   | -                                                 |
 
-# Источники
+## Источники
 
 В данной работе использовался онлайн-учебник [Математический анализ](https://profuse-agenda-583.notion.site/8427188648514bfcae7ceff517f9d90f). Помимо него были и другие источники.
 
-## Конспекты
+### Конспекты
 
 Папка: [Конспекты - Google Drive](https://drive.google.com/drive/folders/1edsFY41WJPZsi7ddWibsNIzYtwgj_aby)
 
@@ -34,7 +35,7 @@ title: МатАн
 - [Многочлены Бернштейна.pdf](https://drive.google.com/file/d/1CtIhMJKFYVo8FLcT9XiA3VbUyx7f5YDH/view?usp=drivesdk)
 - [МФТИ.pdf](https://drive.google.com/file/d/17ZblqZQf93XQjm0ea5EhMC7C1kSr053G/view?usp=drivesdk)
 
-## Учебники
+### Учебники
 
 Папка: [Учебники - Google Drive](https://drive.google.com/drive/folders/14xsPfcybgcS3aqxX7S64HpMTaUBR-kh9)
 

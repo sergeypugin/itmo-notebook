@@ -5,6 +5,7 @@ links:
   - "[Бойцев база.pdf](https://drive.google.com/file/d/1fd1CA2uUsD9ZnaquCyoEYYzXWVJyVRVN/view?usp=drivesdk)"
   - "[Никольский 1 том.pdf](https://drive.google.com/file/d/1GsOuXkK0v_N22dWdAFFCVkGQasAc1g8u/view?usp=drivesdk)"
 ---
+
 ## 1. Функциональные ряды и поточечная сходимость
 
 **Функциональной последовательностью** называется последовательность $f_k : X \to \mathbb{R}$, где $k \in \mathbb{N}$. То есть каждый элемент последовательности — это функция, заданная на некотором множестве $X$.
@@ -51,17 +52,18 @@ $$
 > \forall \varepsilon > 0 \ \exists N \in \mathbb{N} : \forall n, m \ge N \  \forall x \in D: \ \left| S_n(x) - S_m(x) \right| < \varepsilon
 > $$
 >О том, почему она эквивалентна, можно прочитать в [доказательстве Критерия Коши (вопрос 24)](question-24). Но идея в том, что $\sum_{k=n+1}^{n+p} f_k(x)=S_{n+p}(x) - S_n(x)$.
-#### Доказательство:
+
+#### Доказательство
 
 - **Необходимость ($\implies$):** Пусть ряд сходится равномерно к $S(x)$, то есть $S_n(x) \rightrightarrows S(x)$.
   Фиксируем $\varepsilon > 0$. Тогда $\exists n_0: \forall n > n_0 \ \forall x \in D \implies |S_n(x) - S(x)| < \frac{\varepsilon}{2}$.
   Так как $n+p > n_0$, по неравенству треугольника для всех $x \in D$:
-	$$
-	\left| \sum_{k=n+1}^{n+p} f_k(x) \right|=|S_{n+p}(x) - S_n(x)| \le
-	$$
-	$$
-	\le|S_{n+p}(x) - S(x)| + |S(x) - S_n(x)| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
-	$$
+    $$
+    \left| \sum_{k=n+1}^{n+p} f_k(x) \right|=|S_{n+p}(x) - S_n(x)| \le
+    $$
+    $$
+    \le|S_{n+p}(x) - S(x)| + |S(x) - S_n(x)| < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+    $$
 - **Достаточность ($\impliedby$):** Из условия Коши следует поточечная фундаментальность числовой последовательности $S_n(x)$ в каждой точке $x$ (ну т.е. мы переходим к формулировке из пояснения), а значит $\exists \lim_{n \to \infty} S_n(x) = S(x)$.
   В исходном неравенстве $|S_{n+p}(x) - S_n(x)| < \varepsilon$ устремим $p \to \infty$. Получаем:
   $$
@@ -70,6 +72,7 @@ $$
   что по определению означает равномерную сходимость $S_n(x) \rightrightarrows S(x)$.
 
 >[!important] Хз нужны ли доказательства для последних двух признаков и сами эти признаки. Мы на лекциях их не доказывали. Очень жаль людей, кому попалось это гробище
+
 ### Признак Вейерштрасса
 
 Пусть для ряда $\sum_{k=1}^\infty f_k(x)$ на множестве $D$ существует сходящийся числовой ряд $\sum_{k=1}^\infty a_k$, где $a_k \ge 0$, такой, что:
@@ -78,7 +81,8 @@ $$
 $$
 Тогда функциональный ряд сходится **равномерно и абсолютно** на $D$.
 
-#### Доказательство:
+#### Доказательство
+
 Фиксируем $\varepsilon > 0$. Из сходимости $\sum a_k$ по критерию Коши $\exists n_0: \forall n > n_0 \ \forall p \in \mathbb{N} \implies \sum_{k=n+1}^{n+p} a_k < \varepsilon$.
 Тогда по неравенству треугольника для функционального ряда сразу для всех $x \in D$:
 $$
@@ -90,9 +94,9 @@ $$
 
 Ряд $\sum_{k=1}^\infty a_k(x)b_k(x)$ сходится равномерно на $D$, если:
 1. Частичные суммы $A_n(x) = \sum_{k=1}^n a_k(x)$ равномерно ограничены:
-	$$
-	\exists M > 0 : |A_n(x)| \le M \quad \forall n \in \mathbb{N}, \forall x \in D
-	$$
+    $$
+    \exists M > 0 : |A_n(x)| \le M \quad \forall n \in \mathbb{N}, \forall x \in D
+    $$
 2. Функции $b_k(x)$ при каждом $x \in D$ монотонны по $k$ и равномерно стремятся к нулю: $b_k(x) \rightrightarrows 0$ на $D$.
 
 ### Признак Абеля

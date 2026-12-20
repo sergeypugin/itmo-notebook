@@ -5,6 +5,7 @@ links:
   - "[Фихтенгольц 2 том.pdf](https://drive.google.com/file/d/1RRCWeDROdFIdbMdNo52RVGiSe-ACLSnW/view?usp=drivesdk) стр. 185"
   - "[Фихтенгольц 1 том.pdf](https://drive.google.com/file/d/1eUg814bvl7_PxvIERKeeDR_MHhGSjQIj/view?usp=drivesdk) стр. 628"
 ---
+
 ## Вычисление длины дуги плоской кривой
 
 ### 1. Параметрическое задание кривой

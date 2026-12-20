@@ -2,6 +2,7 @@
 title: Площадь, ограниченная параболой. Вычисления Архимеда
 author: Lesha
 ---
+
 ## Парабола. И сказ о поиске площади
 
 ### Вычисления Архимеда
@@ -38,17 +39,17 @@ author: Lesha
 
 Так можно быстро придти к формуле площади для общего случая, воспользовавшись тем, что $\sum_{i=0}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}$[^1]:
 $$
-	S_н = \frac{1}{n} \sum_{i=0}^{n-1} \left(\frac{i}{n}\right)^2 = \frac{1}{n^3} \sum_{i=1}^{n-1} i^2 = \frac{1}{n^3} \frac{(n-1)n(2n-1)}{6}
+    S_н = \frac{1}{n} \sum_{i=0}^{n-1} \left(\frac{i}{n}\right)^2 = \frac{1}{n^3} \sum_{i=1}^{n-1} i^2 = \frac{1}{n^3} \frac{(n-1)n(2n-1)}{6}
 $$
 $$
-	S_в = \frac{1}{n} \sum_{i=1}^n \left(\frac{i}{n}\right)^2 = \frac{1}{n^3} \sum_{i=1}^n i^2 = \frac{1}{n^3} \frac{n(n+1)(2n+1)}{6}
+    S_в = \frac{1}{n} \sum_{i=1}^n \left(\frac{i}{n}\right)^2 = \frac{1}{n^3} \sum_{i=1}^n i^2 = \frac{1}{n^3} \frac{n(n+1)(2n+1)}{6}
 $$
 Нас интересует что происходит с этими площадями, когда $n \to \infty$:
 $$
-\lim_{ n \to \infty } S_{н} = \lim_{ n \to \infty }  \frac{1}{n^3}\frac{2n^3\left( 1-\frac{1}{n} \right)1\left( 1-\frac{1}{2n} \right)}{6} = \frac{1}{3}
+\lim_{ n \to \infty } S_{н} = \lim_{ n \to \infty } \frac{1}{n^3}\frac{2n^3\left( 1-\frac{1}{n} \right)1\left( 1-\frac{1}{2n} \right)}{6} = \frac{1}{3}
 $$
 $$
-\lim_{ n \to \infty } S_{в} = \lim_{ n \to \infty }  \frac{1}{n^3}\frac{2n^31\left( 1+\frac{1}{n} \right)\left( 1+\frac{1}{2n} \right)}{6} = \frac{1}{3}
+\lim_{ n \to \infty } S_{в} = \lim_{ n \to \infty } \frac{1}{n^3}\frac{2n^31\left( 1+\frac{1}{n} \right)\left( 1+\frac{1}{2n} \right)}{6} = \frac{1}{3}
 $$
 В обоих случаях площадь под параболой стремиться к одному значению, что, в целом, ожидаемо.
 

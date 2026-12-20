@@ -1,6 +1,7 @@
 ---
 title: Билет 10
 ---
+
 [question-10](../questions/question-10)
 
 ![question-10](../questions/question-10)

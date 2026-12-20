@@ -1,6 +1,7 @@
 ---
 title: Билет 18
 ---
+
 [question-19](../questions/question-19)
 
 ![question-19](../questions/question-19)

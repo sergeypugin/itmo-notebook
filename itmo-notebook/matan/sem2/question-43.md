@@ -4,7 +4,9 @@ author: Luisa
 links:
   - "[Бойцев база.pdf](https://drive.google.com/file/d/1fd1CA2uUsD9ZnaquCyoEYYzXWVJyVRVN/view?usp=drivesdk)"
 ---
-### Лемма Римана — Лебега
+
+## Лемма Римана — Лебега
+
 Пусть функция $f(x)$ абсолютно интегрируема на интервале $(a, b)$, то есть $f \in L(a, b)$ и $\int_{a}^{b} |f(x)| \, dx < +\infty$. Тогда:
 $$
 \lim_{|\lambda| \to +\infty} \int_{a}^{b} f(x) e^{i\lambda x} \, dx = 0, \quad \lambda \in \mathbb{R}
