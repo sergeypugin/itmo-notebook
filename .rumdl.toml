@@ -22,3 +22,32 @@ disable = [
 #   внутри одного многоабзацного пункта, не превращая такую строку в ошибку MD076
 style = "tight"
 allow-loose-continuation = true
+
+[MD033]
+# Переносы нужны внутри ячеек GFM-таблиц; в других местах HTML не разрешаем.
+table-allowed-elements = ["br"]
+
+[per-file-ignores]
+# Угловые скобки в этих ссылках обязательны из-за пробелов в имени файла.
+"itmo-notebook/OPD/questions/question-4.md" = ["MD033"]
+"itmo-notebook/OPD/questions/question-35.md" = ["MD033"]
+"itmo-notebook/OPD/questions/question-36.md" = ["MD033"]
+"itmo-notebook/OPD/questions/question-38.md" = ["MD033"]
+"itmo-notebook/OPD/questions/question-39.md" = ["MD033"]
+
+# В математических билетах эти названия повторяют структуру нескольких теорем.
+"itmo-notebook/matan/sem2/question-10.md" = ["MD024"]
+"itmo-notebook/matan/sem2/question-11.md" = ["MD024"]
+"itmo-notebook/matan/sem2/question-12.md" = ["MD024"]
+"itmo-notebook/matan/sem2/question-30.md" = ["MD024"]
+
+# Пустые строки разделяют соседние Obsidian callout-блоки.
+"itmo-notebook/matan/sem3/01-continuity.md" = ["MD028"]
+"itmo-notebook/matan/sem3/04-extrema.md" = ["MD028"]
+"itmo-notebook/matan/sem3/06-double-integrals.md" = ["MD028"]
+"itmo-notebook/matan/sem3/07-triple-integrals.md" = ["MD028"]
+"itmo-notebook/matan/sem3/08-curves-surfaces-first-kind.md" = ["MD028"]
+
+# Это служебные Markdown-файлы, а не страницы с контентом.
+"AGENTS.md" = ["MD041"]
+"LICENSE.md" = ["MD041"]
