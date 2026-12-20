@@ -2,8 +2,8 @@
 title: "Условная и абсолютная сходимость. Признак Лейбница"
 author: "Dimas"
 links:
-  - "[вопрос 27](matan/sem2/question-27)"
-  - "[вопрос 29](matan/sem2/question-29)"
+  - "[вопрос 27](matan/sem2/question-27.md)"
+  - "[вопрос 29](matan/sem2/question-29.md)"
 ---
 
 ## Условная и абсолютная сходимость. Признак Лейбница

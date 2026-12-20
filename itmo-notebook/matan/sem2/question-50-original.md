@@ -7,7 +7,7 @@ links:
   - "[Никольский 1 том.pdf](https://drive.google.com/file/d/1GsOuXkK0v_N22dWdAFFCVkGQasAc1g8u/view?usp=drivesdk)"
 ---
 
-Упрощённую версию можно найти [в этой заметке](question-50).
+Упрощённую версию можно найти [в этой заметке](question-50.md).
 
 ## Главное про многочлены Чебышёва первого и второго рода
 

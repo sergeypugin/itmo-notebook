@@ -791,4 +791,4 @@ $$
 
 ---
 
-[Предыдущая тема](07-triple-integrals) | [Все темы](index)
+[Предыдущая тема](07-triple-integrals.md) | [Все темы](index.md)

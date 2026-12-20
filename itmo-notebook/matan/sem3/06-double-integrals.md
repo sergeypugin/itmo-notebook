@@ -485,4 +485,4 @@ $$
 
 ---
 
-[Предыдущая тема](05-tangents) | [Все темы](index) | [Следующая тема](07-triple-integrals)
+[Предыдущая тема](05-tangents.md) | [Все темы](index.md) | [Следующая тема](07-triple-integrals.md)

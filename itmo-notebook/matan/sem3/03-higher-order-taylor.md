@@ -204,4 +204,4 @@ $$
 
 ---
 
-[Предыдущая тема](02-differentiation) | [Все темы](index) | [Следующая тема](04-extrema)
+[Предыдущая тема](02-differentiation.md) | [Все темы](index.md) | [Следующая тема](04-extrema.md)

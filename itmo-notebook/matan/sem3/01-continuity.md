@@ -138,4 +138,4 @@ $$
 
 ---
 
-[Все темы](index) | [Следующая тема](02-differentiation)
+[Все темы](index.md) | [Следующая тема](02-differentiation.md)

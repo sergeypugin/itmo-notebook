@@ -577,4 +577,4 @@ $$
 
 ---
 
-[Предыдущая тема](03-higher-order-taylor) | [Все темы](index) | [Следующая тема](05-tangents)
+[Предыдущая тема](03-higher-order-taylor.md) | [Все темы](index.md) | [Следующая тема](05-tangents.md)

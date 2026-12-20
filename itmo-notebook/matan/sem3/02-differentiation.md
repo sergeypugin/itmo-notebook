@@ -441,4 +441,4 @@ $$
 
 ---
 
-[Предыдущая тема](01-continuity) | [Все темы](index) | [Следующая тема](03-higher-order-taylor)
+[Предыдущая тема](01-continuity.md) | [Все темы](index.md) | [Следующая тема](03-higher-order-taylor.md)

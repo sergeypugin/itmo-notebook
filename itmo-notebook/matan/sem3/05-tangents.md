@@ -200,4 +200,4 @@ $$
 
 ---
 
-[Предыдущая тема](04-extrema) | [Все темы](index) | [Следующая тема](06-double-integrals)
+[Предыдущая тема](04-extrema.md) | [Все темы](index.md) | [Следующая тема](06-double-integrals.md)
