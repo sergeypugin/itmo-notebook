@@ -1,3 +1,14 @@
 # https://lychee.cli.rs/guides/config/
 
 include_fragments = "anchor-only"
+
+# Local preview links cannot be checked without a running server.
+exclude_loopback = true
+
+# Lychee cannot resolve vault-root note-properties links relative to their
+# source files, and these external assets reject automated requests.
+exclude = [
+    'nodejs\.org',
+    '.*/matan/sem2/matan/sem2/.*',
+    '^https://github\.com/images/modules/pulls/progressive-disclosure-line(-dark)?\.svg$',
+]

@@ -56,14 +56,14 @@ class ConvertLinksTest(unittest.TestCase):
             " ![pic.png|x150](Attachments/pic.png)\n",
         )
 
-    def test_wikilink_alias_drops_extension(self):
+    def test_wikilink_alias_keeps_extension(self):
         self.write("matan/sem2/note.md", "x\n")
         self.write("matan/sem2/x.md", "[[note|текст]]\n")
 
         code, output = self.convert()
 
         self.assertEqual(code, 0, output)
-        self.assertEqual(self.read("matan/sem2/x.md"), "[текст](note)\n")
+        self.assertEqual(self.read("matan/sem2/x.md"), "[текст](note.md)\n")
 
     def test_wikilink_anchor_kept_verbatim(self):
         self.write("matan/sem2/note.md", "# Заголовок\n\nблок\n")
@@ -74,7 +74,7 @@ class ConvertLinksTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertEqual(
             self.read("matan/sem2/x.md"),
-            "[note](note#Заголовок) [note](note#^block)\n",
+            "[note](note.md#Заголовок) [note](note.md#^block)\n",
         )
 
     def test_root_markdown_path_becomes_relative(self):
@@ -87,10 +87,10 @@ class ConvertLinksTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertEqual(
             self.read("matan/sem2/a.md"),
-            "[n](note) [q](../../OPD/questions/q1)\n",
+            "[n](note.md) [q](../../OPD/questions/q1.md)\n",
         )
 
-    def test_already_relative_untouched(self):
+    def test_relative_note_links_get_extensions(self):
         self.write("matan/sem2/question-9.md", "x\n")
         self.write("matan/sem2/a.md", "[s](question-9) [u](./question-9) [v](../sem2/question-9)\n")
 
@@ -99,8 +99,33 @@ class ConvertLinksTest(unittest.TestCase):
         self.assertEqual(code, 0, output)
         self.assertEqual(
             self.read("matan/sem2/a.md"),
-            "[s](question-9) [u](./question-9) [v](../sem2/question-9)\n",
+            "[s](question-9.md) [u](./question-9.md) [v](../sem2/question-9.md)\n",
         )
+
+    def test_relative_note_links_keep_anchors(self):
+        self.write("matan/sem2/question-9.md", "# Section\n")
+        self.write(
+            "matan/sem2/a.md",
+            "[s](./question-9#Section) ![u](../sem2/question-9#^block)\n",
+        )
+
+        code, output = self.convert()
+
+        self.assertEqual(code, 0, output)
+        self.assertEqual(
+            self.read("matan/sem2/a.md"),
+            "[s](./question-9.md#Section) ![u](../sem2/question-9.md#^block)\n",
+        )
+
+    def test_non_markdown_relative_target_is_untouched(self):
+        self.write("matan/sem2/question-9", "plain text\n")
+        source = "[s](question-9)\n"
+        self.write("matan/sem2/a.md", source)
+
+        code, output = self.convert()
+
+        self.assertEqual(code, 0, output)
+        self.assertEqual(self.read("matan/sem2/a.md"), source)
 
     def test_dot_paths_to_missing_files_untouched(self):
         self.write("a.md", "[b](./missing) [c](../missing) [d](../../missing)\n")
@@ -236,24 +261,25 @@ class ConvertLinksTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("a.md:1: target not found", output)
 
-    def test_frontmatter_links_untouched(self):
+    def test_frontmatter_links_keep_root_paths_and_get_extensions(self):
         self.write("matan/sem2/question-27.md", "x\n")
         text = "---\ntitle: x\nlinks:\n  - \"[вопрос 27](matan/sem2/question-27)\"\n---\n\n[w](question-27)\n"
+        expected = "---\ntitle: x\nlinks:\n  - \"[вопрос 27](matan/sem2/question-27.md)\"\n---\n\n[w](question-27.md)\n"
         self.write("matan/sem2/question-28.md", text)
 
         code, output = self.convert()
 
         self.assertEqual(code, 0, output)
-        self.assertEqual(self.read("matan/sem2/question-28.md"), text)
+        self.assertEqual(self.read("matan/sem2/question-28.md"), expected)
 
-    def test_self_link_becomes_dotless_name(self):
+    def test_self_link_keeps_markdown_extension(self):
         self.write("matan/sem3/index.md", "x\n")
         self.write("matan/sem3/a.md", "[i](matan/sem3/index)\n")
 
         code, output = self.convert()
 
         self.assertEqual(code, 0, output)
-        self.assertEqual(self.read("matan/sem3/a.md"), "[i](index)\n")
+        self.assertEqual(self.read("matan/sem3/a.md"), "[i](index.md)\n")
 
 
 if __name__ == "__main__":
