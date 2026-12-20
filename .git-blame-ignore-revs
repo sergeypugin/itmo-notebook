@@ -1,0 +1,9 @@
+# Mechanical display-math normalization
+c4ea8809d714590acf9152f94327c2c86e38d013
+84f53877c9907dfbeb7fca97106c1997e516886b
+
+# Bulk Markdown normalization; also changed heading levels and generated anchors
+6cd2e390438a38e4a08363a93f80c0c8238660a4
+
+# Explicit Markdown link migration
+41822b837513ba76febc3bec68cbf51a012cf369
